@@ -21,7 +21,8 @@ public record DownloadRequest(
     string Url,
     string QualityTag,
     bool AudioOnly = false,
-    string? CustomPath = null
+    string? CustomPath = null,
+    string? CustomFileName = null
 );
 
 public record DownloadStatus(
@@ -41,3 +42,6 @@ public record DownloadStatus(
     long SizeBytes = 0,
     string Container = "unknown"
 );
+
+public record SpeedLimitRequest(long Limit);
+

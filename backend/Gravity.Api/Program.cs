@@ -89,6 +89,17 @@ app.MapPost("/remove/{id}", (string id, [FromQuery] bool deleteFile, IDownloadSe
     return Results.Ok();
 });
 
+app.MapGet("/speed-limit", (IDownloadService downloadService) =>
+{
+    return Results.Ok(new { Limit = downloadService.GetSpeedLimit() });
+});
+
+app.MapPost("/speed-limit", ([FromBody] SpeedLimitRequest request, IDownloadService downloadService) =>
+{
+    downloadService.SetSpeedLimit(request.Limit);
+    return Results.Ok();
+});
+
 Log.Information("Starting Gravity Media Downloader Backend...");
 try {
     app.Run();
